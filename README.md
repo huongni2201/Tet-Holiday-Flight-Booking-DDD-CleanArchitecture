@@ -1,81 +1,84 @@
-✈️ Hệ Thống Đặt Vé Máy Bay Trực Tuyến - TetBooking
+# ✈️ Hệ Thống Đặt Vé Máy Bay Trực Tuyến - TetBooking
+### Dự án Đồ án Chuyên ngành - Nhóm 5 Sinh viên Software Engineering
 
-📝 Giới thiệu Dự án
-TetBooking là hệ thống quản lý và đặt vé máy bay tập trung vào giải quyết bài toán đặt vé trong các giai đoạn cao điểm (Lễ, Tết). Hệ thống cho phép người dùng tìm kiếm chuyến bay, giữ chỗ trực tuyến và thanh toán linh hoạt với cơ chế tính giá động theo thời điểm.
+## 📝 Giới thiệu Dự án
+**TetBooking** là hệ thống quản lý và đặt vé máy bay tập trung vào giải quyết bài toán đặt vé trong các giai đoạn cao điểm (Lễ, Tết). Hệ thống cho phép người dùng tìm kiếm chuyến bay, giữ chỗ trực tuyến và thanh toán linh hoạt với cơ chế tính giá động theo thời điểm.
 
-Đối tượng sử dụng: Khách hàng cá nhân và Quản trị viên hệ thống.
+* **Đối tượng sử dụng:** Khách hàng cá nhân và Quản trị viên hệ thống.
+* **Tính năng cốt lõi:** Quản lý lịch trình, Đặt chỗ (Booking), Thanh toán (Payment), và Thông báo tự động.
+* **Thách thức kỹ thuật:** Xử lý lượng truy cập lớn, đảm bảo tính nhất quán dữ liệu khi đặt chỗ đồng thời.
 
-Tính năng cốt lõi: Quản lý lịch trình, Đặt chỗ (Booking), Thanh toán (Payment), và Thông báo tự động.
+## 🏗️ Kiến trúc Hệ thống
+Dự án áp dụng mô hình **Microservices** kết hợp với **Clean Architecture** và **Domain-Driven Design (DDD)**.
 
-Thách thức kỹ thuật: Xử lý lượng truy cập lớn, đảm bảo tính nhất quán dữ liệu khi đặt chỗ đồng thời, và quản lý logic nghiệp vụ phức tạp về giá vé.
+---
 
-🏗️ Kiến trúc Hệ thống
-Dự án áp dụng mô hình Microservices kết hợp với Clean Architecture và Domain-Driven Design (DDD) nhằm đảm bảo khả năng mở rộng, dễ bảo trì và tách biệt hoàn toàn logic nghiệp vụ khỏi các chi tiết kỹ thuật.
+## 📂 Cấu trúc Module: `booking`
 
-
+```text
 booking/
-├── api/                                # Tầng Giao diện (Presentation Layer)
+├── api/                                 # Tầng Giao diện (Presentation Layer)
 │   ├── controller/
-│   │   └── BookingController.java      # Tiếp nhận REST request, điều phối dữ liệu
+│   │   └── BookingController.java       # Tiếp nhận REST request
 │   ├── request/
-│   │   └── CreateBookingRequest.java   # DTO thô từ Client (có Bean Validation)
+│   │   └── CreateBookingRequest.java    # DTO thô & Validation
 │   ├── response/
-│   │   └── BookingResponse.java        # DTO trả về cho Frontend (đã format đẹp)
+│   │   └── BookingResponse.java         # DTO trả về cho Frontend
 │   ├── mapper/
-│   │   └── BookingApiMapper.java       # MapStruct: Request -> Command | Domain -> Response
+│   │   └── BookingApiMapper.java        # MapStruct: Request -> Command
 │   └── exception/
-│       └── GlobalExceptionHandler.java  # Bắt lỗi Domain/Application để trả về mã HTTP (400, 404, 500)
+│       └── GlobalExceptionHandler.java   # Xử lý lỗi tập trung
 │
-├── application/                         # Tầng Ứng dụng (Orchestration Layer)
+├── application/                          # Tầng Ứng dụng (Orchestration Layer)
 │   ├── dto/
 │   │   ├── request/
-│   │   │   └── BookingCommand.java     # Dữ liệu "sạch" mang tính thực thi (Immutable)
+│   │   │   └── BookingCommand.java      # Dữ liệu thực thi (Immutable)
 │   │   └── response/
-│   │       └── BookingResult.java      # DTO trung gian trả ngược về API
-│   ├── port/                           # Các "Cổng" giao tiếp (Interface)
-│   │   ├── in/                         # Cổng VÀO (Inbound Ports)
-│   │   │   └── CreateBookingUseCase.java # Định nghĩa chức năng nghiệp vụ (thay thế folder usecase cũ)
-│   │   └── out/                        # Cổng RA (Outbound Ports)
-│   │       ├── FlightPort.java         # Interface gọi sang module Flight để check chỗ
-│   │       ├── BookingRepository.java  # Interface định nghĩa lưu trữ
-│   │       └── NotificationPort.java   # Interface gửi thông báo (Mail, Kafka)
-│   ├── service/                        # Triển khai UseCase (Application Services)
-│   │   └── CreateBookingService.java   # Điều phối: Check Port -> Gọi Domain -> Lưu Infra
+│   │       └── BookingResult.java       # DTO nội bộ
+│   ├── port/                            # Các "Cổng" giao tiếp (Interface)
+│   │   ├── in/                          # Cổng VÀO (Inbound Ports)
+│   │   │   └── CreateBookingUseCase.java
+│   │   └── out/                         # Cổng RA (Outbound Ports)
+│   │       ├── FlightPort.java          # Gọi module Flight
+│   │       ├── BookingRepository.java   # Cổng lưu trữ
+│   │       └── NotificationPort.java    # Cổng gửi thông báo
+│   ├── service/                         # Triển khai UseCase
+│   │   └── CreateBookingService.java    # Nhạc trưởng điều phối luồng
 │   └── mapper/
-│       └── BookingDtoMapper.java       # Chuyển đổi DTO nội bộ tầng Application
+│       └── BookingDtoMapper.java        # Mapping tầng Application
 │
-├── domain/                              # Tầng Lõi Nghiệp vụ (Business Core) - Pure Java
+├── domain/                               # Tầng Lõi Nghiệp vụ (Business Core)
 │   ├── model/
 │   │   ├── aggregate/
-│   │   │   └── Booking.java            # Aggregate Root: Chứa logic tính giá vé Tết, thay đổi trạng thái
+│   │   │   └── Booking.java             # Aggregate Root (Logic chính)
 │   │   ├── entity/
-│   │   │   ├── Passenger.java          # Thông tin hành khách (Entity)
-│   │   │   └── Ticket.java             # Chi tiết vé (Entity)
+│   │   │   ├── Passenger.java           # Thông tin hành khách
+│   │   │   └── Ticket.java              # Chi tiết vé
 │   │   ├── valueobject/
-│   │   │   ├── BookingId.java          # Strongly Typed ID (UUID)
-│   │   │   ├── BookingStatus.java      # Enum: PENDING, CONFIRMED, CANCELLED
-│   │   │   └── Price.java              # Value Object: Logic tiền tệ & phụ thu cao điểm Tết
+│   │   │   ├── BookingId.java           # Strongly Typed ID (UUID)
+│   │   │   ├── BookingStatus.java       # Enum trạng thái
+│   │   │   └── Price.java               # Logic tiền tệ & phí Tết
 │   │   └── exception/
-│   │       └── FlightFullException.java # Lỗi vi phạm quy tắc nghiệp vụ (Domain Exception)
+│   │       └── FlightFullException.java  # Lỗi nghiệp vụ đặc thù
 │   ├── repository/
-│   │   └── BookingRepository.java      # Interface lưu trữ (Định nghĩa hợp đồng cho Persistence)
+│   │   └── BookingRepository.java       # Interface Repository
 │   └── service/
-│       └── PricingDomainService.java   # Domain Service: Khi logic giá vé vượt quá phạm vi 1 Entity
+│       └── PricingDomainService.java    # Logic giá vé phức tạp
 │
-└── infrastructure/                      # Tầng Hạ tầng (Technical Details)
-├── persistence/                    # Nhóm xử lý Database (JPA/Hibernate)
-│   ├── entity/                
-│   │   └── BookingJpaEntity.java   # Mapping trực tiếp với Database (UUID Primary Key)
-│   ├── repository/            
-│   │   └── SpringDataBookingRepo.java # Interface extends JpaRepository
-│   ├── mapper/                
-│   │   └── BookingPersistenceMapper.java # MapStruct: Domain Entity <-> JPA Entity
-│   └── adapter/              
-│       └── BookingRepositoryImpl.java # Triển khai thực tế interface BookingRepository
-├── messaging/                      # Nhóm xử lý Message Broker (Kafka)
-│   ├── publisher/             
-│   │   └── KafkaNotificationAdapter.java # Triển khai NotificationPort gửi sự kiện đặt vé
-│   └── consumer/              
-│       └── PaymentResultConsumer.java # Lắng nghe kết quả thanh toán
-└── client/                         # Nhóm gọi module nội bộ hoặc bên thứ 3
-└── FlightServiceAdapter.java   # Triển khai FlightPort (Gọi sang module Flight qua FeignClient)
+└── infrastructure/                       # Tầng Hạ tầng (Technical Details)
+    ├── persistence/                     # Nhóm xử lý Database
+    │   ├── entity/                
+    │   │   └── BookingJpaEntity.java    # JPA Entity (Mapping DB)
+    │   ├── repository/            
+    │   │   └── SpringDataBookingRepo.java
+    │   ├── mapper/                
+    │   │   └── BookingPersistenceMapper.java
+    │   └── adapter/              
+    │       └── BookingRepositoryImpl.java # Thực thi Repository Port
+    ├── messaging/                       # Nhóm xử lý Message Broker
+    │   ├── publisher/             
+    │   │   └── KafkaNotificationAdapter.java
+    │   └── consumer/              
+    │       └── PaymentResultConsumer.java
+    └── client/                          # Nhóm gọi API ngoại vi
+        └── FlightServiceAdapter.java    # Thực thi FlightPort
