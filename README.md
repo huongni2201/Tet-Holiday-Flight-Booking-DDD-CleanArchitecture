@@ -1,5 +1,4 @@
-# ✈️ Hệ Thống Đặt Vé Máy Bay Trực Tuyến - TetBooking
-### Dự án Đồ án Chuyên ngành - Nhóm 5 Sinh viên Software Engineering
+# ✈️ Hệ Thống Đặt Vé Máy Bay Trực Tuyến Đồng Thời Cao Dịp Tết - TetBooking
 
 ## 📝 Giới thiệu Dự án
 **TetBooking** là hệ thống quản lý và đặt vé máy bay tập trung vào giải quyết bài toán đặt vé trong các giai đoạn cao điểm (Lễ, Tết). Hệ thống cho phép người dùng tìm kiếm chuyến bay, giữ chỗ trực tuyến và thanh toán linh hoạt với cơ chế tính giá động theo thời điểm.
