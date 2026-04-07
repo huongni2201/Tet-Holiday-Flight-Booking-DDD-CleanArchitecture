@@ -34,17 +34,16 @@ booking/
 │   │   │   └── BookingCommand.java      # Dữ liệu thực thi (Immutable)
 │   │   └── response/
 │   │       └── BookingResult.java       # DTO nội bộ
-│   ├── port/                            # Các "Cổng" giao tiếp (Interface)
-│   │   ├── in/                          # Cổng VÀO (Inbound Ports)
-│   │   │   └── CreateBookingUseCase.java
-│   │   └── out/                         # Cổng RA (Outbound Ports)
-│   │       ├── FlightPort.java          # Gọi module Flight
-│   │       ├── BookingRepository.java   # Cổng lưu trữ
-│   │       └── NotificationPort.java    # Cổng gửi thông báo
+│   ├── port/                            # Các "Cổng" giao tiếp (Interface)              
+│   │   ├── FlightPort.java          # Gọi module Flight
+│   │   ├── BookingRepository.java   # Cổng lưu trữ
+│   │   └── NotificationPort.java    # Cổng gửi thông báo
 │   ├── service/                         # Triển khai UseCase
 │   │   └── CreateBookingService.java    # Nhạc trưởng điều phối luồng
 │   └── mapper/
-│       └── BookingDtoMapper.java        # Mapping tầng Application
+│   |   └── BookingDtoMapper.java        # Mapping tầng Application
+│   ├── usecase/                         # Triển khai UseCase
+│       └── CreateBookingUseCase.java    # Interface định nghĩa nghiệp vụ
 │
 ├── domain/                               # Tầng Lõi Nghiệp vụ (Business Core)
 │   ├── model/
